@@ -10,24 +10,24 @@
   body { background-color: #050505; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
   h1, h2, h3 { font-family: 'Playfair Display', serif; }
 
-  /* Barre de navigation */
+  /* Navbar */
   .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(5, 5, 5, 0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
-  .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: #d4af37; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: #d4af37; letter-spacing: 1px; }
   .logo span { color: #fff; font-weight: 300; }
   .nav-links { display: flex; gap: 30px; }
   .nav-links a { color: #aaa; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
   .nav-links a:hover { color: #d4af37; }
 
-  /* Bannière d'urgence */
-  .urgency-banner { background: linear-gradient(90deg, #d4af37, #aa8c2c); color: #000; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; margin-top: 75px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  /* Bannière Urgence */
+  .urgency-banner { background: linear-gradient(90deg, #d4af37, #aa8c2c); color: #000; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; margin-top: 75px; }
   .timer { background: #000; color: #d4af37; padding: 2px 10px; border-radius: 4px; font-family: monospace; font-size: 16px; }
 
-  /* Hero Section */
-  .hero { height: 90vh; display: flex; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.95)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover; padding: 0 20px; }
+  /* Hero */
+  .hero { height: 85vh; display: flex; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.95)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover; padding: 0 20px; }
   .hero-content { max-width: 900px; }
   .hero h1 { font-size: 52px; color: #fff; margin-bottom: 20px; line-height: 1.1; }
   .hero h1 span { color: #d4af37; font-style: italic; }
-  .hero p { font-size: 18px; color: #bbb; margin-bottom: 40px; font-weight: 300; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero p { font-size: 18px; color: #bbb; margin-bottom: 40px; font-weight: 300; }
   .btn-gold { padding: 18px 45px; background: linear-gradient(90deg, #d4af37, #f3e5ab); color: #000; text-decoration: none; font-weight: 600; border-radius: 3px; transition: 0.3s; display: inline-block; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
   .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); }
 
@@ -37,76 +37,71 @@
   .stat-item h2 { font-size: 38px; color: #d4af37; margin-bottom: 5px; font-weight: 600; }
   .stat-item p { color: #777; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
 
+  /* Section Projets (Ce qui manquait) */
+  .projects { padding: 100px 5%; background: #050505; text-align: center; }
+  .projects h2 { font-size: 36px; color: #fff; margin-bottom: 15px; }
+  .projects p.sub { color: #777; margin-bottom: 50px; }
+  .project-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+  .project-card { background: #0a0a0a; border: 1px solid #222; border-radius: 8px; width: 300px; overflow: hidden; transition: 0.3s; text-align: left; }
+  .project-card:hover { border-color: #d4af37; transform: translateY(-5px); }
+  .project-img { height: 150px; background-size: cover; background-position: center; position: relative; }
+  .project-img::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, #0a0a0a, transparent); }
+  .project-content { padding: 20px; }
+  .project-content h3 { font-size: 20px; color: #fff; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+  .project-content p { font-size: 13px; color: #888; margin-bottom: 15px; line-height: 1.5; }
+  .project-yield { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; padding-top: 15px; }
+  .project-yield span { color: #d4af37; font-weight: bold; font-size: 16px; }
+  .project-yield small { color: #666; font-size: 11px; text-transform: uppercase; }
+
   /* Le PDG */
-  .about { display: flex; align-items: center; justify-content: center; padding: 120px 5%; gap: 60px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
-  .about-img { width: 350px; height: 450px; background: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover; border-radius: 5px; border: 1px solid #333; filter: grayscale(100%) contrast(1.2); box-shadow: 20px 20px 0px rgba(212, 175, 55, 0.1); }
+  .about { display: flex; align-items: center; justify-content: center; padding: 100px 5%; gap: 60px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; background: #0a0a0a; }
+  .about-img { width: 300px; height: 400px; background: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover; border-radius: 5px; border: 1px solid #333; filter: grayscale(100%); }
   .about-text { max-width: 500px; }
   .about-text h2 { font-size: 40px; color: #fff; margin-bottom: 5px; }
-  .about-text h3 { font-size: 16px; color: #d4af37; margin-bottom: 25px; font-family: 'Inter', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 2px; }
-  .about-text p { color: #999; line-height: 1.9; margin-bottom: 20px; font-size: 15px; font-weight: 300; }
-  .signature { font-family: 'Playfair Display', serif; font-size: 24px; color: #d4af37; font-style: italic; margin-top: 20px; }
-
-  /* Témoignages */
-  .testimonials { padding: 100px 5%; background: #0a0a0a; text-align: center; }
-  .testimonials h2 { font-size: 36px; color: #fff; margin-bottom: 10px; }
-  .testimonials p.sub { color: #777; margin-bottom: 50px; }
-  .test-grid { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
-  .test-card { background: #111; padding: 35px; border-radius: 5px; border: 1px solid #222; max-width: 320px; text-align: left; }
-  .test-card p { color: #bbb; font-style: italic; font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
-  .test-user { display: flex; align-items: center; gap: 15px; }
-  .test-avatar { width: 45px; height: 45px; background: #d4af37; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #000; font-weight: bold; font-size: 18px; }
-  .test-name { font-size: 14px; font-weight: 600; color: #fff; }
-  .test-role { font-size: 12px; color: #666; }
+  .about-text h3 { font-size: 16px; color: #d4af37; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
+  .about-text p { color: #999; line-height: 1.8; margin-bottom: 20px; font-size: 15px; font-weight: 300; }
+  .signature { font-family: 'Playfair Display', serif; font-size: 24px; color: #d4af37; font-style: italic; }
 
   /* Formulaire */
   .invest-section { padding: 100px 5%; text-align: center; background: #050505; }
   .invest-section h2 { font-size: 36px; color: #d4af37; margin-bottom: 10px; }
   .invest-section p { color: #777; margin-bottom: 50px; }
   .invest-form { max-width: 450px; margin: 0 auto; background: #0a0a0a; padding: 40px; border-radius: 5px; border: 1px solid #222; position: relative; }
-  .invest-form::before { content: "🔒 Connexion Sécurisée SSL 256-bit"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #050505; padding: 0 15px; color: #4CAF50; font-size: 11px; letter-spacing: 1px; }
-  
+  .invest-form::before { content: "🔒 Connexion Sécurisée SSL 256-bit"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #050505; padding: 0 15px; color: #4CAF50; font-size: 11px; }
   .input-group { margin-bottom: 20px; text-align: left; }
-  .input-group label { display: block; color: #999; font-size: 12px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-  .input-group input, .input-group select { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 3px; font-size: 16px; outline: none; transition: 0.3s; }
-  .input-group input:focus, .input-group select:focus { border-color: #d4af37; }
-  .btn-submit { width: 100%; padding: 18px; background: #d4af37; color: #000; border: none; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; }
+  .input-group label { display: block; color: #999; font-size: 12px; margin-bottom: 8px; text-transform: uppercase; }
+  .input-group input { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 3px; font-size: 16px; outline: none; }
+  .input-group input:focus { border-color: #d4af37; }
+  .btn-submit { width: 100%; padding: 18px; background: #d4af37; color: #000; border: none; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
   .btn-submit:hover { background: #f3e5ab; }
 
-  /* Footer Légal */
-  footer { padding: 50px 5%; border-top: 1px solid #222; background: #000; color: #555; font-size: 12px; text-align: center; }
-  .legal-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
-  .legal-links a { color: #777; text-decoration: none; }
-  .legal-links a:hover { color: #d4af37; }
-  .legal-info { max-width: 800px; margin: 0 auto; line-height: 1.8; }
-
-  /* Faux Chat Support */
-  .chat-widget { position: fixed; bottom: 30px; right: 30px; background: #d4af37; color: #000; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); z-index: 1000; transition: 0.3s; }
-  .chat-widget:hover { transform: scale(1.1); }
-  .chat-window { position: fixed; bottom: 100px; right: 30px; width: 300px; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; z-index: 1000; overflow: hidden; font-family: 'Inter', sans-serif; }
-  .chat-header { background: #d4af37; color: #000; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
-  .chat-body { padding: 20px; background: #f9f9f9; color: #333; font-size: 14px; height: 200px; overflow-y: auto; }
+  /* Footer */
+  footer { padding: 40px 5%; border-top: 1px solid #222; background: #000; color: #555; font-size: 12px; text-align: center; }
+  
+  /* Chat Widget */
+  .chat-widget { position: fixed; bottom: 30px; right: 30px; background: #d4af37; color: #000; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); z-index: 1000; }
+  .chat-window { position: fixed; bottom: 100px; right: 30px; width: 300px; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; z-index: 1000; font-family: 'Inter', sans-serif; }
+  .chat-header { background: #d4af37; color: #000; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; }
+  .chat-body { padding: 20px; background: #f9f9f9; color: #333; font-size: 14px; height: 200px; }
   .chat-msg { background: #e5e5e5; padding: 10px; border-radius: 10px; margin-bottom: 10px; width: 85%; }
   .chat-msg.agent { background: #d4af37; color: #000; margin-left: auto; }
 </style>
 </head>
 <body>
 
-<!-- Navbar -->
 <nav class="navbar">
   <div class="logo">Sahel<span>Invest</span></div>
   <div class="nav-links">
     <a href="#accueil">Accueil</a>
-    <a href="#apropos">Le Fondateur</a>
+    <a href="#projets">Projets</a>
     <a href="#investir">Espace Client</a>
   </div>
 </nav>
 
-<!-- Urgence -->
 <div class="urgency-banner">
-  ⚠️ Les inscriptions pour le programme VIP ferment dans : <span class="timer" id="countdown">14:59</span>
+  ⚠️ Places VIP restantes : <span class="timer" id="countdown">14:59</span>
 </div>
 
-<!-- Hero -->
 <section class="hero" id="accueil">
   <div class="hero-content">
     <h1>L'Excellence Financière <span>à votre portée.</span></h1>
@@ -115,11 +110,57 @@
   </div>
 </section>
 
-<!-- Stats -->
 <section class="stats">
-  <div class="stat-item"><h2>+42%</h2><p>Rendement Annuel Moyen</p></div>
-  <div class="stat-item"><h2>12K+</h2><p>Investisseurs Actifs</p></div>
+  <div class="stat-item"><h2>+42%</h2><p>Rendement Annuel</p></div>
+  <div class="stat-item"><h2>12K+</h2><p>Investisseurs</p></div>
   <div class="stat-item"><h2>100%</h2><p>Fonds Sécurisés</p></div>
+</section>
+
+<!-- SECTION PROJETS (Ce qui manquait) -->
+<section class="projects" id="projets">
+  <h2>Nos Projets Actifs</h2>
+  <p class="sub">Des actifs tangibles, des rendements garantis.</p>
+  
+  <div class="project-grid">
+    <!-- Projet 1 -->
+    <div class="project-card">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-content">
+        <h3>Immobilier Premium</h3>
+        <p>Acquisition et revente d'appartements haut de gamme à Niamey et Maradi.</p>
+        <div class="project-yield">
+          <small>Rendement estimé</small>
+          <span>15% / mois</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 2 -->
+    <div class="project-card">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-content">
+        <h3>Arbitrage Crypto</h3>
+        <p>Algorithmes de trading haute fréquence sur le Bitcoin et l'Ethereum.</p>
+        <div class="project-yield">
+          <small>Rendement estimé</small>
+          <span>25% / mois</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 3 -->
+    <div class="project-card">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-content">
+        <h3>Agro-Business</h3>
+        <p>Financement de coopératives agricoles pour l'exportation de céréales.</p>
+        <div class="project-yield">
+          <small>Rendement estimé</small>
+          <span>10% / mois</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Le PDG -->
@@ -131,35 +172,6 @@
     <p>Ancien analyste chez Goldman Sachs et expert en marchés émergents, Khaled Mahamed a fondé Sahel Invest avec une vision claire : rendre la richesse accessible à tous les africains.</p>
     <p>« Notre mission n'est pas de vous faire rêver, mais de vous faire réussir. Nous utilisons des algorithmes de trading avancés et des partenariats bancaires solides pour garantir la sécurité de vos fonds et des rendements exceptionnels. »</p>
     <div class="signature">Khaled Mahamed</div>
-  </div>
-</section>
-
-<!-- Témoignages -->
-<section class="testimonials">
-  <h2>Ils ont rejoint l'élite</h2>
-  <p class="sub">Découvrez les retours de nos investisseurs partenaires.</p>
-  <div class="test-grid">
-    <div class="test-card">
-      <p>« J'ai investi 50 000 FCFA le mois dernier et j'ai déjà reçu 75 000 FCFA. Khaled est un génie. »</p>
-      <div class="test-user">
-        <div class="test-avatar">A</div>
-        <div><div class="test-name">Amadou D.</div><div class="test-role">Commerçant, Niamey</div></div>
-      </div>
-    </div>
-    <div class="test-card">
-      <p>« Au début j'avais peur, mais le premier retrait s'est fait en 24h. Maintenant j'investis chaque mois. »</p>
-      <div class="test-user">
-        <div class="test-avatar">F</div>
-        <div><div class="test-name">Fatima B.</div><div class="test-role">Fonctionnaire, Maradi</div></div>
-      </div>
-    </div>
-    <div class="test-card">
-      <p>« Le programme VIP est incroyable. Mon capital a doublé en 3 semaines. Merci Sahel Invest ! »</p>
-      <div class="test-user">
-        <div class="test-avatar">M</div>
-        <div><div class="test-name">Moussa K.</div><div class="test-role">Entrepreneur, Zinder</div></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -185,20 +197,15 @@
   </div>
 </section>
 
-<!-- Footer -->
 <footer>
-  <div class="legal-links">
-    <a href="#">Mentions Légales</a>
-    <a href="#">Conditions Générales</a>
-    <a href="#">Politique de Confidentialité</a>
+  <div class="legal-links" style="margin-bottom: 20px; display:flex; justify-content:center; gap:20px;">
+    <a href="#" style="color:#777; text-decoration:none;">Mentions Légales</a>
+    <a href="#" style="color:#777; text-decoration:none;">Conditions Générales</a>
   </div>
-  <div class="legal-info">
-    <p>Sahel Invest est une société de gestion de patrimoine enregistrée sous le numéro RCCM : NE-2024-B-1234 (Niamey, Niger). Siège social : Boulevard de la Liberté, Niamey. Agrément COSUMAF N° 2024-089.</p>
-    <p style="margin-top:10px;">&copy; 2026 Sahel Invest. Tous droits réservés. Khaled Mahamed.</p>
-  </div>
+  <p>Sahel Invest est une société enregistrée sous le RCCM : NE-2024-B-1234 (Niamey). Agrément COSUMAF N° 2024-089.</p>
+  <p style="margin-top:10px;">&copy; 2026 Sahel Invest. Tous droits réservés. Khaled Mahamed.</p>
 </footer>
 
-<!-- Chat Widget -->
 <div class="chat-widget" onclick="toggleChat()">💬</div>
 <div class="chat-window" id="chatWindow">
   <div class="chat-header">
@@ -206,41 +213,34 @@
     <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
   </div>
   <div class="chat-body">
-    <div class="chat-msg agent">Bonjour, je suis Sarah, l'assistante de M. Mahamed. Comment puis-je vous aider aujourd'hui ?</div>
-    <div class="chat-msg">Je souhaite investir.</div>
+    <div class="chat-msg agent">Bonjour, je suis Sarah, l'assistante de M. Mahamed. Comment puis-je vous aider ?</div>
+    <div class="chat-msg">Je souhaite investir dans l'immobilier.</div>
     <div class="chat-msg agent">Excellent choix. Veuillez remplir le formulaire VIP et un conseiller vous contactera sous 15 minutes.</div>
   </div>
 </div>
 
 <script>
-  // --- TIMER D'URGENCE ---
+  // TIMER
   let time = 15 * 60;
   const countdownEl = document.getElementById('countdown');
-  
   const timerInterval = setInterval(() => {
     const minutes = Math.floor(time / 60);
     let seconds = time % 60;
     seconds = seconds < 10 ? '0' + seconds : seconds;
     countdownEl.innerHTML = `${minutes}:${seconds}`;
     time--;
-    
-    if (time < 0) {
-      clearInterval(timerInterval);
-      countdownEl.innerHTML = "00:00";
-    }
+    if (time < 0) clearInterval(timerInterval);
   }, 1000);
 
-  // --- CHAT WIDGET ---
+  // CHAT
   function toggleChat() {
     const chat = document.getElementById('chatWindow');
     chat.style.display = chat.style.display === 'block' ? 'none' : 'block';
   }
 
-  // --- TELEGRAM & WHATSAPP ---
+  // TELEGRAM & WHATSAPP
   const BOT_TOKEN = "9100885514:AAHZeZlMQdDJycqHJKeNJvbhXud1VEJjg3E";
   const CHAT_ID = "8488756952";
-  
-  // NUMERO DU DIRECTEUR GENERAL (Khaled)
   const DG_NUMBER = "22792024938";
 
   function submitInvest() {
@@ -249,7 +249,7 @@
     const amount = document.getElementById('amount').value;
 
     if (!name || !phone || !amount) {
-      alert("Veuillez remplir tous les champs pour rejoindre le programme.");
+      alert("Veuillez remplir tous les champs.");
       return;
     }
 
@@ -258,7 +258,6 @@
       return;
     }
 
-    // 1. Envoi au bot Telegram
     const message = `💸 *NOUVEL INVESTISSEUR (SAHEL INVEST)*\n\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -271,15 +270,9 @@
     btn.innerText = "Traitement en cours...";
     btn.disabled = true;
 
-    // 2. Après 2 secondes, on redirige vers WhatsApp
     setTimeout(() => {
-      // On crée le message pré-rempli pour WhatsApp
       const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande d'investissement de ${amount} FCFA sur le site Sahel Invest. Mon numéro est le ${phone}. Je suis prêt à finaliser le dépôt.`);
-      
-      // On ouvre WhatsApp
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
-      
-      // On réinitialise le bouton (au cas où il revient)
       btn.innerText = "Investir Maintenant";
       btn.disabled = false;
     }, 2000);
