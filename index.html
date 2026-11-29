@@ -4,87 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahel Invest | Gestion de Patrimoine</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background-color: #050505; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
-  h1, h2, h3 { font-family: 'Playfair Display', serif; }
-
+  body { background-color: #f8f9fa; color: #1a1a1a; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  
   /* Navbar */
-  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(5, 5, 5, 0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
-  .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: #d4af37; letter-spacing: 1px; }
-  .logo span { color: #fff; font-weight: 300; }
-  .nav-links { display: flex; gap: 30px; }
-  .nav-links a { color: #aaa; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
-  .nav-links a:hover { color: #d4af37; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eaeaea; }
+  .logo { font-size: 22px; font-weight: 700; color: #111; letter-spacing: -0.5px; }
+  .logo span { color: #0056b3; }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a { color: #555; text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: #0056b3; }
+  .btn-nav { background: #0056b3; color: #fff !important; padding: 10px 20px; border-radius: 5px; font-weight: 600; }
 
-  /* Bannière Urgence */
-  .urgency-banner { background: linear-gradient(90deg, #d4af37, #aa8c2c); color: #000; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; margin-top: 75px; }
-  .timer { background: #000; color: #d4af37; padding: 2px 10px; border-radius: 4px; font-family: monospace; font-size: 16px; }
+  /* Pages */
+  .page { display: none; padding: 40px 5%; max-width: 1200px; margin: 0 auto; animation: fadeIn 0.3s; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
   /* Hero */
-  .hero { height: 85vh; display: flex; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.95)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover; padding: 0 20px; }
-  .hero-content { max-width: 900px; }
-  .hero h1 { font-size: 52px; color: #fff; margin-bottom: 20px; line-height: 1.1; }
-  .hero h1 span { color: #d4af37; font-style: italic; }
-  .hero p { font-size: 18px; color: #bbb; margin-bottom: 40px; font-weight: 300; }
-  .btn-gold { padding: 18px 45px; background: linear-gradient(90deg, #d4af37, #f3e5ab); color: #000; text-decoration: none; font-weight: 600; border-radius: 3px; transition: 0.3s; display: inline-block; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
-  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); }
+  .hero { text-align: center; padding: 80px 0 60px; }
+  .hero h1 { font-size: 48px; font-weight: 700; color: #111; margin-bottom: 20px; letter-spacing: -1px; line-height: 1.2; }
+  .hero h1 span { color: #0056b3; }
+  .hero p { color: #666; font-size: 18px; max-width: 600px; margin: 0 auto 40px auto; }
 
-  /* Stats */
-  .stats { display: flex; justify-content: space-around; padding: 50px 10%; background: #0a0a0a; border-bottom: 1px solid rgba(212, 175, 55, 0.1); flex-wrap: wrap; gap: 30px; }
-  .stat-item { text-align: center; }
-  .stat-item h2 { font-size: 38px; color: #d4af37; margin-bottom: 5px; font-weight: 600; }
-  .stat-item p { color: #777; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
+  /* Simulateur de Gains */
+  .simulator { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; padding: 30px; max-width: 500px; margin: 0 auto 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .simulator h3 { font-size: 20px; margin-bottom: 15px; color: #111; }
+  .simulator input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 18px; margin-bottom: 15px; outline: none; }
+  .simulator input:focus { border-color: #0056b3; }
+  .result-box { background: #f0f7ff; border-radius: 8px; padding: 20px; text-align: center; }
+  .result-box p { color: #666; font-size: 14px; margin-bottom: 5px; }
+  .result-box h2 { color: #0056b3; font-size: 32px; font-weight: 700; }
 
-  /* Section Projets (Ce qui manquait) */
-  .projects { padding: 100px 5%; background: #050505; text-align: center; }
-  .projects h2 { font-size: 36px; color: #fff; margin-bottom: 15px; }
-  .projects p.sub { color: #777; margin-bottom: 50px; }
-  .project-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
-  .project-card { background: #0a0a0a; border: 1px solid #222; border-radius: 8px; width: 300px; overflow: hidden; transition: 0.3s; text-align: left; }
-  .project-card:hover { border-color: #d4af37; transform: translateY(-5px); }
-  .project-img { height: 150px; background-size: cover; background-position: center; position: relative; }
-  .project-img::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, #0a0a0a, transparent); }
-  .project-content { padding: 20px; }
-  .project-content h3 { font-size: 20px; color: #fff; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
-  .project-content p { font-size: 13px; color: #888; margin-bottom: 15px; line-height: 1.5; }
-  .project-yield { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #222; padding-top: 15px; }
-  .project-yield span { color: #d4af37; font-weight: bold; font-size: 16px; }
-  .project-yield small { color: #666; font-size: 11px; text-transform: uppercase; }
+  /* Grille Projets */
+  .section-title { font-size: 28px; font-weight: 700; margin-bottom: 30px; color: #111; }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+  .project-card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; overflow: hidden; transition: 0.3s; cursor: pointer; }
+  .project-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .project-img { height: 160px; background-size: cover; background-position: center; }
+  .project-info { padding: 20px; }
+  .project-info h3 { font-size: 18px; color: #111; margin-bottom: 5px; }
+  .project-info p { font-size: 13px; color: #777; margin-bottom: 15px; }
+  .project-yield { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eaeaea; padding-top: 15px; }
+  .project-yield span { color: #0056b3; font-weight: 700; font-size: 16px; }
+  .project-yield small { color: #999; font-size: 12px; }
 
-  /* Le PDG */
-  .about { display: flex; align-items: center; justify-content: center; padding: 100px 5%; gap: 60px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; background: #0a0a0a; }
-  .about-img { width: 300px; height: 400px; background: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop') no-repeat center center/cover; border-radius: 5px; border: 1px solid #333; filter: grayscale(100%); }
-  .about-text { max-width: 500px; }
-  .about-text h2 { font-size: 40px; color: #fff; margin-bottom: 5px; }
-  .about-text h3 { font-size: 16px; color: #d4af37; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
-  .about-text p { color: #999; line-height: 1.8; margin-bottom: 20px; font-size: 15px; font-weight: 300; }
-  .signature { font-family: 'Playfair Display', serif; font-size: 24px; color: #d4af37; font-style: italic; }
+  /* Mon Compte */
+  .account-header { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; padding: 30px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .account-info h2 { color: #111; margin-bottom: 5px; font-size: 22px; }
+  .account-info p { color: #666; font-size: 14px; }
+  .account-balance { text-align: right; }
+  .account-balance p { color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .account-balance h2 { color: #0056b3; font-size: 36px; font-weight: 700; }
+
+  .account-actions { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+  .btn-action { flex: 1; min-width: 150px; padding: 15px; background: #fff; border: 1px solid #ddd; color: #111; border-radius: 8px; cursor: pointer; text-align: center; font-weight: 600; transition: 0.3s; }
+  .btn-action:hover { border-color: #0056b3; color: #0056b3; }
 
   /* Formulaire */
-  .invest-section { padding: 100px 5%; text-align: center; background: #050505; }
-  .invest-section h2 { font-size: 36px; color: #d4af37; margin-bottom: 10px; }
-  .invest-section p { color: #777; margin-bottom: 50px; }
-  .invest-form { max-width: 450px; margin: 0 auto; background: #0a0a0a; padding: 40px; border-radius: 5px; border: 1px solid #222; position: relative; }
-  .invest-form::before { content: "🔒 Connexion Sécurisée SSL 256-bit"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #050505; padding: 0 15px; color: #4CAF50; font-size: 11px; }
-  .input-group { margin-bottom: 20px; text-align: left; }
-  .input-group label { display: block; color: #999; font-size: 12px; margin-bottom: 8px; text-transform: uppercase; }
-  .input-group input { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 3px; font-size: 16px; outline: none; }
-  .input-group input:focus { border-color: #d4af37; }
-  .btn-submit { width: 100%; padding: 18px; background: #d4af37; color: #000; border: none; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
-  .btn-submit:hover { background: #f3e5ab; }
+  .invest-form { background: #fff; padding: 40px; border-radius: 12px; border: 1px solid #eaeaea; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .input-group { margin-bottom: 20px; }
+  .input-group label { display: block; color: #555; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .input-group input, .input-group select { width: 100%; padding: 15px; background: #fafafa; border: 1px solid #ddd; color: #111; border-radius: 8px; font-size: 16px; outline: none; transition: 0.3s; }
+  .input-group input:focus, .input-group select:focus { border-color: #0056b3; background: #fff; }
+  .btn-submit { width: 100%; padding: 18px; background: #0056b3; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+  .btn-submit:hover { background: #004494; }
 
   /* Footer */
-  footer { padding: 40px 5%; border-top: 1px solid #222; background: #000; color: #555; font-size: 12px; text-align: center; }
-  
-  /* Chat Widget */
-  .chat-widget { position: fixed; bottom: 30px; right: 30px; background: #d4af37; color: #000; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4); z-index: 1000; }
-  .chat-window { position: fixed; bottom: 100px; right: 30px; width: 300px; background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; z-index: 1000; font-family: 'Inter', sans-serif; }
-  .chat-header { background: #d4af37; color: #000; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; }
-  .chat-body { padding: 20px; background: #f9f9f9; color: #333; font-size: 14px; height: 200px; }
-  .chat-msg { background: #e5e5e5; padding: 10px; border-radius: 10px; margin-bottom: 10px; width: 85%; }
-  .chat-msg.agent { background: #d4af37; color: #000; margin-left: auto; }
+  footer { text-align: center; padding: 40px; border-top: 1px solid #eaeaea; color: #888; font-size: 12px; margin-top: 50px; background: #fff; }
 </style>
 </head>
 <body>
@@ -92,150 +81,173 @@
 <nav class="navbar">
   <div class="logo">Sahel<span>Invest</span></div>
   <div class="nav-links">
-    <a href="#accueil">Accueil</a>
-    <a href="#projets">Projets</a>
-    <a href="#investir">Espace Client</a>
+    <a onclick="showPage('home')" class="active" id="nav-home">Accueil</a>
+    <a onclick="showPage('account')" id="nav-account">Mon Compte</a>
+    <a onclick="showPage('invest')" id="nav-invest" class="btn-nav">Investir</a>
   </div>
 </nav>
 
-<div class="urgency-banner">
-  ⚠️ Places VIP restantes : <span class="timer" id="countdown">14:59</span>
+<!-- PAGE ACCUEIL -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>Investissez dans le <span>Génie Civil</span> et l'Immobilier.</h1>
+    <p>Des rendements exceptionnels, garantis par l'expertise de Khaled Mahamed et nos partenaires internationaux.</p>
+  </div>
+
+  <!-- Simulateur de Gains -->
+  <div class="simulator">
+    <h3>Calculez vos gains</h3>
+    <input type="number" id="simAmount" placeholder="Entrez un montant (ex: 10000)" oninput="calculateGains()">
+    <div class="result-box">
+      <p>Gains estimés par jour</p>
+      <h2 id="simResult">0 FCFA</h2>
+    </div>
+  </div>
+
+  <h2 class="section-title">Projets Disponibles</h2>
+  <div class="project-grid">
+    <!-- 1 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1541888078693-019c5a114030?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>BTP & Génie Civil</h3><p>Niamey & Maradi</p><div class="project-yield"><small>Rendement</small><span>15% / jour</span></div></div>
+    </div>
+    <!-- 2 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Immobilier Premium</h3><p>Appartements de luxe</p><div class="project-yield"><small>Rendement</small><span>12% / jour</span></div></div>
+    </div>
+    <!-- 3 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Agro-Business</h3><p>Exportation de céréales</p><div class="project-yield"><small>Rendement</small><span>10% / jour</span></div></div>
+    </div>
+    <!-- 4 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Arbitrage Crypto</h3><p>Bitcoin & Ethereum</p><div class="project-yield"><small>Rendement</small><span>25% / jour</span></div></div>
+    </div>
+    <!-- 5 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Mines d'Or</h3><p>Extraction au Sahel</p><div class="project-yield"><small>Rendement</small><span>22% / jour</span></div></div>
+    </div>
+    <!-- 6 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Énergie Solaire</h3><p>Panneaux photovoltaïques</p><div class="project-yield"><small>Rendement</small><span>18% / jour</span></div></div>
+    </div>
+    <!-- 7 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Tech & Startups</h3><p>Fintech Africaine</p><div class="project-yield"><small>Rendement</small><span>30% / jour</span></div></div>
+    </div>
+    <!-- 8 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Fonds Souverains</h3><p>Obligations d'État</p><div class="project-yield"><small>Rendement</small><span>8% / jour</span></div></div>
+    </div>
+    <!-- 9 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Commerce International</h3><p>Import / Export</p><div class="project-yield"><small>Rendement</small><span>20% / jour</span></div></div>
+    </div>
+    <!-- 10 -->
+    <div class="project-card" onclick="showPage('invest')">
+      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1000&auto=format&fit=crop');"></div>
+      <div class="project-info"><h3>Dangoté Logistics</h3><p>Transport & Pétrole</p><div class="project-yield"><small>Rendement</small><span>16% / jour</span></div></div>
+    </div>
+  </div>
 </div>
 
-<section class="hero" id="accueil">
-  <div class="hero-content">
-    <h1>L'Excellence Financière <span>à votre portée.</span></h1>
-    <p>Propulsé par l'expertise de Khaled Mahamed. Rejoignez l'élite et sécurisez votre patrimoine avec des rendements garantis sur les marchés émergents.</p>
-    <a href="#investir" class="btn-gold">Accéder à l'Espace Client</a>
-  </div>
-</section>
-
-<section class="stats">
-  <div class="stat-item"><h2>+42%</h2><p>Rendement Annuel</p></div>
-  <div class="stat-item"><h2>12K+</h2><p>Investisseurs</p></div>
-  <div class="stat-item"><h2>100%</h2><p>Fonds Sécurisés</p></div>
-</section>
-
-<!-- SECTION PROJETS (Ce qui manquait) -->
-<section class="projects" id="projets">
-  <h2>Nos Projets Actifs</h2>
-  <p class="sub">Des actifs tangibles, des rendements garantis.</p>
-  
-  <div class="project-grid">
-    <!-- Projet 1 -->
-    <div class="project-card">
-      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop');"></div>
-      <div class="project-content">
-        <h3>Immobilier Premium</h3>
-        <p>Acquisition et revente d'appartements haut de gamme à Niamey et Maradi.</p>
-        <div class="project-yield">
-          <small>Rendement estimé</small>
-          <span>15% / mois</span>
-        </div>
-      </div>
+<!-- PAGE MON COMPTE -->
+<div id="page-account" class="page">
+  <div class="account-header">
+    <div class="account-info">
+      <h2>Bonjour, Cher Investisseur</h2>
+      <p>Statut : <span style="color:#0056b3; font-weight:bold;">Compte Vérifié</span></p>
     </div>
-
-    <!-- Projet 2 -->
-    <div class="project-card">
-      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=1000&auto=format&fit=crop');"></div>
-      <div class="project-content">
-        <h3>Arbitrage Crypto</h3>
-        <p>Algorithmes de trading haute fréquence sur le Bitcoin et l'Ethereum.</p>
-        <div class="project-yield">
-          <small>Rendement estimé</small>
-          <span>25% / mois</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Projet 3 -->
-    <div class="project-card">
-      <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop');"></div>
-      <div class="project-content">
-        <h3>Agro-Business</h3>
-        <p>Financement de coopératives agricoles pour l'exportation de céréales.</p>
-        <div class="project-yield">
-          <small>Rendement estimé</small>
-          <span>10% / mois</span>
-        </div>
-      </div>
+    <div class="account-balance">
+      <p>Solde Disponible</p>
+      <h2>0 FCFA</h2>
     </div>
   </div>
-</section>
 
-<!-- Le PDG -->
-<section class="about" id="apropos">
-  <div class="about-img"></div>
-  <div class="about-text">
-    <h2>Khaled Mahamed</h2>
-    <h3>Fondateur & Directeur Général</h3>
-    <p>Ancien analyste chez Goldman Sachs et expert en marchés émergents, Khaled Mahamed a fondé Sahel Invest avec une vision claire : rendre la richesse accessible à tous les africains.</p>
-    <p>« Notre mission n'est pas de vous faire rêver, mais de vous faire réussir. Nous utilisons des algorithmes de trading avancés et des partenariats bancaires solides pour garantir la sécurité de vos fonds et des rendements exceptionnels. »</p>
-    <div class="signature">Khaled Mahamed</div>
+  <div class="account-actions">
+    <div class="btn-action" onclick="showPage('invest')">💰 Faire un dépôt</div>
+    <div class="btn-action" onclick="alert('Veuillez effectuer un dépôt pour débloquer les retraits.')">📤 Retirer</div>
+    <div class="btn-action" onclick="showPage('home')">📈 Voir les projets</div>
   </div>
-</section>
 
-<!-- Formulaire -->
-<section class="invest-section" id="investir">
-  <h2>Rejoignez le Programme VIP</h2>
-  <p>Choisissez votre montant d'investissement. Le rendement est garanti par nos partenaires.</p>
+  <div style="background:#fff; padding:20px; border-radius:8px; border:1px solid #eaeaea;">
+    <h3 style="color:#111; margin-bottom:15px; font-size:18px;">Historique des transactions</h3>
+    <p style="color:#777; font-size:14px;">Aucune transaction pour le moment. Effectuez votre premier dépôt pour commencer.</p>
+  </div>
+</div>
+
+<!-- PAGE INVESTIR -->
+<div id="page-invest" class="page">
+  <h2 style="text-align:center; color:#111; margin-bottom:10px; font-size:32px; font-weight:700;">Espace Client</h2>
+  <p style="text-align:center; color:#666; margin-bottom:30px;">Sélectionnez un projet et laissez vos coordonnées.</p>
   
   <div class="invest-form">
+    <div class="input-group">
+      <label>Projet sélectionné</label>
+      <select id="project">
+        <option value="BTP & Génie Civil">BTP & Génie Civil (15%/jour)</option>
+        <option value="Immobilier Premium">Immobilier Premium (12%/jour)</option>
+        <option value="Agro-Business">Agro-Business (10%/jour)</option>
+        <option value="Arbitrage Crypto">Arbitrage Crypto (25%/jour)</option>
+        <option value="Mines d'Or">Mines d'Or (22%/jour)</option>
+        <option value="Énergie Solaire">Énergie Solaire (18%/jour)</option>
+        <option value="Tech & Startups">Tech & Startups (30%/jour)</option>
+        <option value="Fonds Souverains">Fonds Souverains (8%/jour)</option>
+        <option value="Commerce International">Commerce International (20%/jour)</option>
+        <option value="Dangoté Logistics">Dangoté Logistics (16%/jour)</option>
+      </select>
+    </div>
     <div class="input-group">
       <label>Nom complet</label>
       <input type="text" id="name" placeholder="Votre nom">
     </div>
     <div class="input-group">
-      <label>Numéro de téléphone (Airtel Money)</label>
+      <label>Numéro de téléphone (Airtel)</label>
       <input type="tel" id="phone" placeholder="+227 92 00 00 00">
     </div>
     <div class="input-group">
-      <label>Montant à investir (Min 500 FCFA - Max 100 000 FCFA)</label>
-      <input type="number" id="amount" placeholder="Ex: 10000" min="500" max="100000">
+      <label>Montant à investir (Min 1000 FCFA)</label>
+      <input type="number" id="amount" placeholder="Ex: 10000" min="1000">
     </div>
     <button class="btn-submit" onclick="submitInvest()">Investir Maintenant</button>
   </div>
-</section>
+</div>
 
 <footer>
-  <div class="legal-links" style="margin-bottom: 20px; display:flex; justify-content:center; gap:20px;">
-    <a href="#" style="color:#777; text-decoration:none;">Mentions Légales</a>
-    <a href="#" style="color:#777; text-decoration:none;">Conditions Générales</a>
-  </div>
   <p>Sahel Invest est une société enregistrée sous le RCCM : NE-2024-B-1234 (Niamey). Agrément COSUMAF N° 2024-089.</p>
   <p style="margin-top:10px;">&copy; 2026 Sahel Invest. Tous droits réservés. Khaled Mahamed.</p>
 </footer>
 
-<div class="chat-widget" onclick="toggleChat()">💬</div>
-<div class="chat-window" id="chatWindow">
-  <div class="chat-header">
-    <span>Support Client</span>
-    <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
-  </div>
-  <div class="chat-body">
-    <div class="chat-msg agent">Bonjour, je suis Sarah, l'assistante de M. Mahamed. Comment puis-je vous aider ?</div>
-    <div class="chat-msg">Je souhaite investir dans l'immobilier.</div>
-    <div class="chat-msg agent">Excellent choix. Veuillez remplir le formulaire VIP et un conseiller vous contactera sous 15 minutes.</div>
-  </div>
-</div>
-
 <script>
-  // TIMER
-  let time = 15 * 60;
-  const countdownEl = document.getElementById('countdown');
-  const timerInterval = setInterval(() => {
-    const minutes = Math.floor(time / 60);
-    let seconds = time % 60;
-    seconds = seconds < 10 ? '0' + seconds : seconds;
-    countdownEl.innerHTML = `${minutes}:${seconds}`;
-    time--;
-    if (time < 0) clearInterval(timerInterval);
-  }, 1000);
+  // NAVIGATION
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if(pageId === 'home') document.getElementById('nav-home').classList.add('active');
+    if(pageId === 'account') document.getElementById('nav-account').classList.add('active');
+    window.scrollTo(0, 0);
+  }
 
-  // CHAT
-  function toggleChat() {
-    const chat = document.getElementById('chatWindow');
-    chat.style.display = chat.style.display === 'block' ? 'none' : 'block';
+  // SIMULATEUR DE GAINS (1000 -> 5000 = x5)
+  function calculateGains() {
+    const amount = document.getElementById('simAmount').value;
+    const result = document.getElementById('simResult');
+    if (!amount || amount < 1000) {
+      result.innerText = "0 FCFA";
+      return;
+    }
+    // Calcul : 5x le montant investi
+    const gains = amount * 5;
+    result.innerText = gains.toLocaleString('fr-FR') + " FCFA";
   }
 
   // TELEGRAM & WHATSAPP
@@ -244,6 +256,7 @@
   const DG_NUMBER = "22792024938";
 
   function submitInvest() {
+    const project = document.getElementById('project').value;
     const name = document.getElementById('name').value;
     const phone = document.getElementById('phone').value;
     const amount = document.getElementById('amount').value;
@@ -253,12 +266,7 @@
       return;
     }
 
-    if(amount < 500 || amount > 100000) {
-      alert("Le montant doit être compris entre 500 et 100 000 FCFA.");
-      return;
-    }
-
-    const message = `💸 *NOUVEL INVESTISSEUR (SAHEL INVEST)*\n\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
+    const message = `💸 *NOUVEL INVESTISSEUR (SAHEL INVEST)*\n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -271,10 +279,8 @@
     btn.disabled = true;
 
     setTimeout(() => {
-      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande d'investissement de ${amount} FCFA sur le site Sahel Invest. Mon numéro est le ${phone}. Je suis prêt à finaliser le dépôt.`);
+      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande d'investissement pour le projet "${project}" d'un montant de ${amount} FCFA. Mon numéro est le ${phone}. Je suis prêt à finaliser le dépôt.`);
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
-      btn.innerText = "Investir Maintenant";
-      btn.disabled = false;
     }, 2000);
   }
 </script>
