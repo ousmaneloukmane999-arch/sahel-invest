@@ -45,12 +45,6 @@
   .btn-white { flex: 1; padding: 16px; background: #fff; color: #1a0b4b; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
   .btn-transparent { flex: 1; padding: 16px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
 
-  /* Bannière Télécharger l'app */
-  .banner { margin: 0 20px 20px 20px; background: linear-gradient(90deg, #4a148c, #7b1fa2); border-radius: 16px; padding: 15px 20px; color: #fff; display: flex; align-items: center; gap: 15px; cursor: pointer; }
-  .banner-icon { background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; font-size: 20px; }
-  .banner-text h3 { font-size: 15px; margin-bottom: 3px; }
-  .banner-text p { font-size: 12px; opacity: 0.8; }
-
   /* Simulation */
   .sim-section { margin: 0 20px 30px 20px; background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
   .sim-section h3 { font-size: 16px; color: #1a1a1a; margin-bottom: 15px; font-weight: 700; }
@@ -114,15 +108,7 @@
         </div>
       </div>
 
-      <div class="banner" onclick="alert('L\'application mobile sera bientôt disponible.')">
-        <div class="banner-icon">⬇️</div>
-        <div class="banner-text">
-          <h3>Télécharger l'application</h3>
-          <p>Installez-la sur votre écran d'accueil</p>
-        </div>
-      </div>
-
-      <!-- Simulateur -->
+      <!-- Simulateur (a pris la place du bandeau) -->
       <div class="sim-section">
         <h3>Calculez vos gains</h3>
         <input type="number" id="simAmount" class="sim-input" placeholder="Entrez un montant" oninput="calculateGains()">
