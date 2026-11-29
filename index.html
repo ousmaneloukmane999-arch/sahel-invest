@@ -10,16 +10,16 @@
   body { background-color: #f4f4f6; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
   
   /* Conteneur principal (Scrollable) */
-  .app-content { flex: 1; overflow-y: auto; padding-bottom: 90px; scrollbar-width: none; }
+  .app-content { flex: 1; overflow-y: auto; padding-bottom: 100px; scrollbar-width: none; }
   .app-content::-webkit-scrollbar { display: none; }
 
-  /* Barre de navigation (Header) */
+  /* Header */
   .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; position: sticky; top: 0; z-index: 10; }
   .logo-area { display: flex; align-items: center; gap: 10px; }
   .logo-icon { background: #4a148c; color: #fff; width: 40px; height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 16px; }
   .logo-text { font-weight: 800; font-size: 18px; color: #1a1a1a; }
   .header-icons { display: flex; gap: 15px; align-items: center; background: #f0f0f5; padding: 8px 15px; border-radius: 25px; }
-  .header-icons span { font-size: 18px; position: relative; }
+  .header-icons span { font-size: 18px; position: relative; cursor: pointer; }
   .badge { position: absolute; top: -5px; right: -5px; background: #ff3b30; color: #fff; font-size: 10px; font-weight: bold; width: 16px; height: 16px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
 
   /* Salutation */
@@ -28,22 +28,22 @@
   .greeting h1 { font-size: 26px; font-weight: 700; color: #1a1a1a; }
 
   /* Carte de Solde */
-  .balance-card { margin: 10px 20px 20px 20px; background: linear-gradient(135deg, #1a0b4b, #2d1170); border-radius: 24px; padding: 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(42, 15, 99, 0.3); }
+  .balance-card { margin: 10px 20px 20px 20px; background: linear-gradient(135deg, #1a0b4b, #2d1170); border-radius: 24px; padding: 30px 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(42, 15, 99, 0.3); }
   .balance-card::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%; }
   
-  .balance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .balance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; position: relative; z-index: 2; }
   .balance-header p { font-size: 14px; opacity: 0.8; }
   .details-btn { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
   
-  .balance-amount { font-size: 38px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: baseline; gap: 5px; }
+  .balance-amount { font-size: 42px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: baseline; gap: 8px; position: relative; z-index: 2; }
   .balance-amount span { font-size: 16px; font-weight: 500; opacity: 0.8; }
   
-  .profit-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(76, 175, 80, 0.2); padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 25px; }
+  .profit-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(76, 175, 80, 0.2); padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 30px; position: relative; z-index: 2; }
   .profit-pill .icon-up { background: #4CAF50; width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 10px; }
   
-  .action-buttons { display: flex; gap: 15px; }
-  .btn-white { flex: 1; padding: 15px; background: #fff; color: #1a0b4b; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; }
-  .btn-transparent { flex: 1; padding: 15px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
+  .action-buttons { display: flex; gap: 15px; position: relative; z-index: 2; }
+  .btn-white { flex: 1; padding: 16px; background: #fff; color: #1a0b4b; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  .btn-transparent { flex: 1; padding: 16px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
 
   /* Bannière Télécharger l'app */
   .banner { margin: 0 20px 20px 20px; background: linear-gradient(90deg, #4a148c, #7b1fa2); border-radius: 16px; padding: 15px 20px; color: #fff; display: flex; align-items: center; gap: 15px; cursor: pointer; }
@@ -52,44 +52,43 @@
   .banner-text p { font-size: 12px; opacity: 0.8; }
 
   /* Simulation */
-  .sim-section { margin: 0 20px 20px 20px; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-  .sim-section h3 { font-size: 16px; color: #1a1a1a; margin-bottom: 15px; }
-  .sim-input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-size: 18px; font-weight: bold; background: #fafafa; outline: none; margin-bottom: 15px; text-align: center; }
-  .sim-input:focus { border-color: #4a148c; }
-  .sim-res { text-align: center; color: #4CAF50; font-size: 24px; font-weight: 800; }
+  .sim-section { margin: 0 20px 20px 20px; background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+  .sim-section h3 { font-size: 16px; color: #1a1a1a; margin-bottom: 15px; font-weight: 700; }
+  .sim-input { width: 100%; padding: 18px; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 22px; font-weight: 800; background: #fafafa; outline: none; margin-bottom: 15px; text-align: center; color: #1a0b4b; }
+  .sim-input:focus { border-color: #4a148c; background: #fff; }
+  .sim-res { text-align: center; color: #4CAF50; font-size: 26px; font-weight: 800; }
 
-  /* Navigation en bas (Bottom Nav) */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1a0b4b; display: flex; justify-content: space-around; padding: 15px 10px; border-radius: 24px 24px 0 0; z-index: 100; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+  /* Navigation en bas */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1a0b4b; display: flex; justify-content: space-around; padding: 15px 10px 25px 10px; border-radius: 24px 24px 0 0; z-index: 100; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 500; cursor: pointer; transition: 0.2s; width: 60px; }
   .nav-item.active { color: #fff; }
   .nav-item.active .nav-icon { background: #fff; color: #1a0b4b; }
-  .nav-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; transition: 0.2s; }
+  .nav-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; transition: 0.2s; }
   
-  /* Vues (Pages) */
+  /* Vues */
   .view { display: none; animation: fadeIn 0.3s; }
   .view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Formulaire Investir */
+  /* Formulaire */
   .invest-form { margin: 20px; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
   .form-group { margin-bottom: 15px; }
-  .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 500; }
-  .form-group input, .form-group select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; background: #fafafa; outline: none; }
-  .form-group input:focus { border-color: #4a148c; }
-  .btn-primary { width: 100%; padding: 18px; background: #4a148c; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+  .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 600; }
+  .form-group input, .form-group select { width: 100%; padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 16px; background: #fafafa; outline: none; }
+  .form-group input:focus { border-color: #4a148c; background: #fff; }
+  .btn-primary { width: 100%; padding: 18px; background: #4a148c; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 5px 15px rgba(74, 20, 140, 0.3); }
 </style>
 </head>
 <body>
 
-  <!-- Header -->
   <div class="header">
     <div class="logo-area">
       <div class="logo-icon">S</div>
-      <div class="logo-text">Sahel.Finance</div>
+      <div class="logo-text">Sahel.Invest</div>
     </div>
     <div class="header-icons">
-      <span>🔔<span class="badge">3</span></span>
-      <span>👤</span>
+      <span onclick="alert('Aucune notification.')">🔔<span class="badge">3</span></span>
+      <span onclick="switchView('account', document.querySelectorAll('.nav-item')[1])">👤</span>
     </div>
   </div>
 
@@ -104,19 +103,18 @@
       <div class="balance-card">
         <div class="balance-header">
           <p>Solde disponible</p>
-          <div class="details-btn">👁️ Voir détails ></div>
+          <div class="details-btn" onclick="alert('Détails du compte : Vérifié.')">👁️ Voir détails ></div>
         </div>
-        <!-- SOLDE A 0 FCFA -->
         <div class="balance-amount">0 <span>FCFA</span></div>
         <div class="profit-pill"><div class="icon-up">↑</div> Profit perçu : +0 FCFA</div>
         
         <div class="action-buttons">
           <button class="btn-white" onclick="switchView('invest', document.querySelectorAll('.nav-item')[2])">Investir</button>
-          <button class="btn-transparent" onclick="alert('Effectuez un dépôt pour débloquer les retraits.')">Retirer</button>
+          <button class="btn-transparent" onclick="alert('Veuillez faire un dépôt de minimum 500 FCFA pour activer les retraits.')">Retirer</button>
         </div>
       </div>
 
-      <div class="banner">
+      <div class="banner" onclick="alert('L\'application mobile sera bientôt disponible sur le Play Store.')">
         <div class="banner-icon">⬇️</div>
         <div class="banner-text">
           <h3>Télécharger l'application</h3>
@@ -124,25 +122,25 @@
         </div>
       </div>
 
-      <!-- Simulateur Intégré -->
+      <!-- Simulateur -->
       <div class="sim-section">
         <h3>Calculez vos gains</h3>
-        <input type="number" id="simAmount" class="sim-input" placeholder="Entrez un montant (min 500)" oninput="calculateGains()">
+        <input type="number" id="simAmount" class="sim-input" placeholder="Entrez un montant" oninput="calculateGains()">
         <div class="sim-res" id="simResult">0 FCFA / jour</div>
       </div>
     </div>
 
     <!-- VUE INVESTIR -->
     <div id="view-invest" class="view">
-      <div class="greeting"><h1>Investir</h1></div>
+      <div class="greeting"><h1>Faire un dépôt</h1></div>
       <div class="invest-form">
         <div class="form-group">
           <label>Projet</label>
           <select id="project">
-            <option value="BTP & Génie Civil">BTP & Génie Civil (15%/j)</option>
-            <option value="Immobilier">Immobilier (12%/j)</option>
-            <option value="Mines d'Or">Mines d'Or (22%/j)</option>
-            <option value="Arbitrage Crypto">Arbitrage Crypto (25%/j)</option>
+            <option value="BTP & Génie Civil">BTP & Génie Civil</option>
+            <option value="Immobilier">Immobilier</option>
+            <option value="Mines d'Or">Mines d'Or</option>
+            <option value="Arbitrage Crypto">Arbitrage Crypto</option>
           </select>
         </div>
         <div class="form-group">
@@ -155,7 +153,6 @@
         </div>
         <div class="form-group">
           <label>Montant à investir (Min 500 FCFA)</label>
-          <!-- MIN 500 FCFA -->
           <input type="number" id="amount" placeholder="Ex: 1000" min="500">
         </div>
         <button class="btn-primary" onclick="submitInvest()">Confirmer le dépôt</button>
@@ -166,8 +163,12 @@
     <div id="view-account" class="view">
       <div class="greeting"><h1>Mon Profil</h1></div>
       <div class="invest-form">
-        <p style="text-align:center; color:#666; font-size:14px;">Statut : <span style="color:#4CAF50; font-weight:bold;">Vérifié</span></p>
-        <p style="text-align:center; color:#666; font-size:14px; margin-top:10px;">Membre depuis : Aujourd'hui</p>
+        <p style="text-align:center; color:#666; font-size:14px; margin-bottom:15px;">Statut : <span style="color:#4CAF50; font-weight:bold;">Vérifié</span></p>
+        <div style="background:#f9f9f9; padding:15px; border-radius:10px; text-align:center;">
+          <p style="color:#888; font-size:13px;">Nom d'utilisateur</p>
+          <h3 id="profileName" style="color:#1a0b4b; margin-bottom:10px;">Investisseur</h3>
+          <button class="btn-primary" style="padding:10px; font-size:14px;" onclick="alert('Déconnexion réussie.')">Se déconnecter</button>
+        </div>
       </div>
     </div>
   </div>
@@ -191,23 +192,34 @@
 <script>
   // Navigation
   function switchView(viewId, navElement) {
+    // Cache toutes les vues
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    // Affiche la vue demandée
     document.getElementById('view-' + viewId).classList.add('active');
+    
+    // Met à jour les boutons de la nav en bas
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    navElement.classList.add('active');
+    if(navElement) navElement.classList.add('active');
+    
+    // Scroll en haut quand on change de page
+    document.querySelector('.app-content').scrollTo(0, 0);
   }
 
-  // Mettre à jour le prénom sur l'accueil
+  // Mettre à jour le prénom
   function updateName(val) {
     const display = document.getElementById('displayName');
+    const profileDisplay = document.getElementById('profileName');
     if(val.trim() !== '') {
-      display.innerText = val.split(' ')[0] + ' 👋';
+      const firstName = val.split(' ')[0];
+      display.innerText = firstName + ' 👋';
+      profileDisplay.innerText = firstName;
     } else {
       display.innerText = 'Investisseur 👋';
+      profileDisplay.innerText = 'Investisseur';
     }
   }
 
-  // Simulateur de gains (x5)
+  // Simulateur de gains
   function calculateGains() {
     const amount = document.getElementById('simAmount').value;
     const result = document.getElementById('simResult');
@@ -236,11 +248,11 @@
     }
 
     if(amount < 500) {
-      alert("Le montant minimum de dépôt est de 500 FCFA.");
+      alert("Le montant minimum est de 500 FCFA.");
       return;
     }
 
-    const message = `💸 *NOUVEL INVESTISSEUR (SAHEL)* \n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
+    const message = `💸 *NOUVEAU DEPOT (SAHEL)* \n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -253,7 +265,7 @@
     btn.disabled = true;
 
     setTimeout(() => {
-      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande de dépôt pour le projet "${project}" d'un montant de ${amount} FCFA.`);
+      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je souhaite faire un dépôt de ${amount} FCFA pour le projet "${project}". Mon numéro est le ${phone}.`);
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
     }, 1500);
   }
