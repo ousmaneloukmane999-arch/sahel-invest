@@ -3,231 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Sahel Invest | Gestion de Patrimoine</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Sahel Invest</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background-color: #f5f5f7; color: #1d1d1f; font-family: 'Inter', -apple-system, sans-serif; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+  body { background-color: #f4f4f6; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
   
-  /* Barre de navigation fixe */
-  .navbar { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5ea; z-index: 100; }
-  .logo { font-size: 20px; font-weight: 700; color: #1d1d1f; letter-spacing: -0.5px; }
-  .logo span { color: #007aff; }
-  .nav-items { display: flex; gap: 15px; }
-  .nav-btn { background: none; border: none; font-size: 14px; font-weight: 500; color: #8e8e93; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: 0.2s; }
-  .nav-btn.active { background: #e5f0ff; color: #007aff; }
-  .nav-btn:hover { color: #007aff; }
+  /* Conteneur principal (Scrollable) */
+  .app-content { flex: 1; overflow-y: auto; padding-bottom: 90px; scrollbar-width: none; }
+  .app-content::-webkit-scrollbar { display: none; }
 
-  /* Conteneur principal (sans scroll) */
-  .app-container { flex: 1; overflow-y: auto; padding: 20px; max-width: 800px; margin: 0 auto; width: 100%; scrollbar-width: none; }
-  .app-container::-webkit-scrollbar { display: none; }
+  /* Barre de navigation (Header) */
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; position: sticky; top: 0; z-index: 10; }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { background: #4a148c; color: #fff; width: 40px; height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 16px; }
+  .logo-text { font-weight: 800; font-size: 18px; color: #1a1a1a; }
+  .header-icons { display: flex; gap: 15px; align-items: center; background: #f0f0f5; padding: 8px 15px; border-radius: 25px; }
+  .header-icons span { font-size: 18px; position: relative; }
+  .badge { position: absolute; top: -5px; right: -5px; background: #ff3b30; color: #fff; font-size: 10px; font-weight: bold; width: 16px; height: 16px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
 
-  /* Sections */
-  .view { display: none; animation: fadeIn 0.2s ease-out; }
+  /* Salutation */
+  .greeting { padding: 20px 20px 10px 20px; }
+  .greeting p { color: #666; font-size: 15px; margin-bottom: 5px; }
+  .greeting h1 { font-size: 26px; font-weight: 700; color: #1a1a1a; }
+
+  /* Carte de Solde */
+  .balance-card { margin: 10px 20px 20px 20px; background: linear-gradient(135deg, #1a0b4b, #2d1170); border-radius: 24px; padding: 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(42, 15, 99, 0.3); }
+  .balance-card::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+  
+  .balance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .balance-header p { font-size: 14px; opacity: 0.8; }
+  .details-btn { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  
+  .balance-amount { font-size: 38px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: baseline; gap: 5px; }
+  .balance-amount span { font-size: 16px; font-weight: 500; opacity: 0.8; }
+  
+  .profit-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(76, 175, 80, 0.2); padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 25px; }
+  .profit-pill .icon-up { background: #4CAF50; width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 10px; }
+  
+  .action-buttons { display: flex; gap: 15px; }
+  .btn-white { flex: 1; padding: 15px; background: #fff; color: #1a0b4b; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; }
+  .btn-transparent { flex: 1; padding: 15px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
+
+  /* Bannière Télécharger l'app */
+  .banner { margin: 0 20px 20px 20px; background: linear-gradient(90deg, #4a148c, #7b1fa2); border-radius: 16px; padding: 15px 20px; color: #fff; display: flex; align-items: center; gap: 15px; cursor: pointer; }
+  .banner-icon { background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; font-size: 20px; }
+  .banner-text h3 { font-size: 15px; margin-bottom: 3px; }
+  .banner-text p { font-size: 12px; opacity: 0.8; }
+
+  /* Simulation */
+  .sim-section { margin: 0 20px 20px 20px; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+  .sim-section h3 { font-size: 16px; color: #1a1a1a; margin-bottom: 15px; }
+  .sim-input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-size: 18px; font-weight: bold; background: #fafafa; outline: none; margin-bottom: 15px; text-align: center; }
+  .sim-input:focus { border-color: #4a148c; }
+  .sim-res { text-align: center; color: #4CAF50; font-size: 24px; font-weight: 800; }
+
+  /* Navigation en bas (Bottom Nav) */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1a0b4b; display: flex; justify-content: space-around; padding: 15px 10px; border-radius: 24px 24px 0 0; z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+  .nav-item.active { color: #fff; }
+  .nav-item.active .nav-icon { background: #fff; color: #1a0b4b; }
+  .nav-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; transition: 0.2s; }
+  
+  /* Vues (Pages) */
+  .view { display: none; animation: fadeIn 0.3s; }
   .view.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* Accueil */
-  .hero-title { font-size: 32px; font-weight: 700; line-height: 1.1; margin-bottom: 10px; letter-spacing: -1px; }
-  .hero-title span { color: #007aff; }
-  .hero-sub { color: #8e8e93; font-size: 15px; margin-bottom: 25px; }
-
-  /* Carte de simulation */
-  .sim-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 25px; border: 1px solid #e5e5ea; }
-  .sim-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 15px; }
-  .sim-input-wrapper { display: flex; align-items: center; background: #f5f5f7; border-radius: 10px; padding: 10px 15px; margin-bottom: 15px; }
-  .sim-input-wrapper input { border: none; background: transparent; width: 100%; font-size: 18px; font-weight: 600; outline: none; color: #1d1d1f; }
-  .sim-result { background: #e5f0ff; border-radius: 10px; padding: 15px; text-align: center; }
-  .sim-result p { font-size: 12px; color: #007aff; text-transform: uppercase; font-weight: 600; margin-bottom: 5px; }
-  .sim-result h2 { font-size: 28px; color: #007aff; font-weight: 700; }
-
-  /* Grille des projets (compacte) */
-  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-  .section-header h2 { font-size: 20px; font-weight: 600; }
-  .section-header span { font-size: 13px; color: #007aff; font-weight: 500; cursor: pointer; }
-  
-  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .project-card { background: #fff; border-radius: 12px; padding: 15px; border: 1px solid #e5e5ea; cursor: pointer; transition: 0.2s; }
-  .project-card:active { transform: scale(0.98); }
-  .project-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-  .project-card p { font-size: 12px; color: #8e8e93; margin-bottom: 10px; }
-  .project-card .yield { font-size: 16px; color: #34c759; font-weight: 700; }
-
-  /* Espace Compte */
-  .account-card { background: linear-gradient(135deg, #007aff, #0056b3); border-radius: 16px; padding: 25px; color: #fff; margin-bottom: 20px; }
-  .account-card p { font-size: 13px; opacity: 0.8; margin-bottom: 5px; }
-  .account-card h2 { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
-  .account-actions { display: flex; gap: 10px; }
-  .account-actions button { flex: 1; padding: 12px; border-radius: 10px; border: none; background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; font-size: 14px; backdrop-filter: blur(10px); cursor: pointer; }
-  
-  .list-item { background: #fff; border-radius: 12px; padding: 15px; border: 1px solid #e5e5ea; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .list-item span { font-size: 14px; font-weight: 500; }
-  .list-item small { font-size: 12px; color: #8e8e93; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   /* Formulaire Investir */
-  .form-card { background: #fff; border-radius: 16px; padding: 25px; border: 1px solid #e5e5ea; }
+  .invest-form { margin: 20px; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
   .form-group { margin-bottom: 15px; }
-  .form-group label { display: block; font-size: 13px; font-weight: 500; color: #8e8e93; margin-bottom: 5px; }
-  .form-group input, .form-group select { width: 100%; padding: 14px; border: 1px solid #e5e5ea; border-radius: 10px; font-size: 16px; background: #f5f5f7; outline: none; transition: 0.2s; }
-  .form-group input:focus, .form-group select:focus { border-color: #007aff; background: #fff; }
-  .btn-submit { width: 100%; padding: 16px; background: #007aff; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.2s; }
-  .btn-submit:active { transform: scale(0.98); }
-
-  /* Footer discret */
-  .footer { text-align: center; padding: 20px; font-size: 10px; color: #c7c7cc; }
+  .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 500; }
+  .form-group input, .form-group select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; background: #fafafa; outline: none; }
+  .form-group input:focus { border-color: #4a148c; }
+  .btn-primary { width: 100%; padding: 18px; background: #4a148c; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
 </style>
 </head>
 <body>
 
-<!-- Barre de navigation -->
-<nav class="navbar">
-  <div class="logo">Sahel<span>Invest</span></div>
-  <div class="nav-items">
-    <button class="nav-btn active" onclick="switchView('home', this)">Accueil</button>
-    <button class="nav-btn" onclick="switchView('account', this)">Compte</button>
-    <button class="nav-btn" onclick="switchView('invest', this)">Investir</button>
-  </div>
-</nav>
-
-<!-- Conteneur principal -->
-<div class="app-container">
-
-  <!-- VUE ACCUEIL -->
-  <div id="view-home" class="view active">
-    <h1 class="hero-title">Investissez dans <br><span>l'Afrique qui gagne.</span></h1>
-    <p class="hero-sub">Des projets concrets, des rendements garantis par Khaled Mahamed.</p>
-
-    <!-- Simulateur -->
-    <div class="sim-card">
-      <h3>Calculez vos gains quotidiens</h3>
-      <div class="sim-input-wrapper">
-        <input type="number" id="simAmount" placeholder="Montant (ex: 10000)" oninput="calculateGains()">
-      </div>
-      <div class="sim-result">
-        <p>Gains estimés / jour</p>
-        <h2 id="simResult">0 FCFA</h2>
-      </div>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">Sahel.Finance</div>
     </div>
-
-    <!-- Projets -->
-    <div class="section-header">
-      <h2>Projets populaires</h2>
-      <span onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">Tout voir</span>
-    </div>
-    <div class="project-grid">
-      <div class="project-card" onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">
-        <h4>BTP & Génie Civil</h4>
-        <p>Niamey</p>
-        <div class="yield">+15% / jour</div>
-      </div>
-      <div class="project-card" onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">
-        <h4>Immobilier</h4>
-        <p>Premium</p>
-        <div class="yield">+12% / jour</div>
-      </div>
-      <div class="project-card" onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">
-        <h4>Mines d'Or</h4>
-        <p>Sahel</p>
-        <div class="yield">+22% / jour</div>
-      </div>
-      <div class="project-card" onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">
-        <h4>Dangoté</h4>
-        <p>Logistique</p>
-        <div class="yield">+16% / jour</div>
-      </div>
+    <div class="header-icons">
+      <span>🔔<span class="badge">3</span></span>
+      <span>👤</span>
     </div>
   </div>
 
-  <!-- VUE MON COMPTE -->
-  <div id="view-account" class="view">
-    <div class="account-card">
-      <p>Solde disponible</p>
-      <h2>0 FCFA</h2>
-      <div class="account-actions">
-        <button onclick="switchView('invest', document.querySelectorAll('.nav-btn')[2])">Déposer</button>
-        <button onclick="alert('Veuillez déposer des fonds pour activer les retraits.')">Retirer</button>
+  <div class="app-content">
+    <!-- VUE ACCUEIL -->
+    <div id="view-home" class="view active">
+      <div class="greeting">
+        <p>Bonjour,</p>
+        <h1 id="displayName">Investisseur 👋</h1>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-header">
+          <p>Solde disponible</p>
+          <div class="details-btn">👁️ Voir détails ></div>
+        </div>
+        <!-- SOLDE A 0 FCFA -->
+        <div class="balance-amount">0 <span>FCFA</span></div>
+        <div class="profit-pill"><div class="icon-up">↑</div> Profit perçu : +0 FCFA</div>
+        
+        <div class="action-buttons">
+          <button class="btn-white" onclick="switchView('invest', document.querySelectorAll('.nav-item')[2])">Investir</button>
+          <button class="btn-transparent" onclick="alert('Effectuez un dépôt pour débloquer les retraits.')">Retirer</button>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="banner-icon">⬇️</div>
+        <div class="banner-text">
+          <h3>Télécharger l'application</h3>
+          <p>Installez-la sur votre écran d'accueil</p>
+        </div>
+      </div>
+
+      <!-- Simulateur Intégré -->
+      <div class="sim-section">
+        <h3>Calculez vos gains</h3>
+        <input type="number" id="simAmount" class="sim-input" placeholder="Entrez un montant (min 500)" oninput="calculateGains()">
+        <div class="sim-res" id="simResult">0 FCFA / jour</div>
       </div>
     </div>
 
-    <div class="section-header">
-      <h2>Activité récente</h2>
+    <!-- VUE INVESTIR -->
+    <div id="view-invest" class="view">
+      <div class="greeting"><h1>Investir</h1></div>
+      <div class="invest-form">
+        <div class="form-group">
+          <label>Projet</label>
+          <select id="project">
+            <option value="BTP & Génie Civil">BTP & Génie Civil (15%/j)</option>
+            <option value="Immobilier">Immobilier (12%/j)</option>
+            <option value="Mines d'Or">Mines d'Or (22%/j)</option>
+            <option value="Arbitrage Crypto">Arbitrage Crypto (25%/j)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="name" placeholder="Votre nom" oninput="updateName(this.value)">
+        </div>
+        <div class="form-group">
+          <label>Numéro Airtel Money</label>
+          <input type="tel" id="phone" placeholder="+227 92 00 00 00">
+        </div>
+        <div class="form-group">
+          <label>Montant à investir (Min 500 FCFA)</label>
+          <!-- MIN 500 FCFA -->
+          <input type="number" id="amount" placeholder="Ex: 1000" min="500">
+        </div>
+        <button class="btn-primary" onclick="submitInvest()">Confirmer le dépôt</button>
+      </div>
     </div>
-    <div class="list-item">
-      <span>Statut du compte</span>
-      <small style="color: #34c759; font-weight: 600;">Vérifié</small>
-    </div>
-    <div class="list-item">
-      <span>Projets actifs</span>
-      <small>Aucun</small>
-    </div>
-    <div class="list-item">
-      <span>Dernière connexion</span>
-      <small>Aujourd'hui</small>
+
+    <!-- VUE COMPTE -->
+    <div id="view-account" class="view">
+      <div class="greeting"><h1>Mon Profil</h1></div>
+      <div class="invest-form">
+        <p style="text-align:center; color:#666; font-size:14px;">Statut : <span style="color:#4CAF50; font-weight:bold;">Vérifié</span></p>
+        <p style="text-align:center; color:#666; font-size:14px; margin-top:10px;">Membre depuis : Aujourd'hui</p>
+      </div>
     </div>
   </div>
 
-  <!-- VUE INVESTIR -->
-  <div id="view-invest" class="view">
-    <div class="form-card">
-      <h2 style="font-size: 22px; margin-bottom: 20px;">Faire un investissement</h2>
-      
-      <div class="form-group">
-        <label>Projet</label>
-        <select id="project">
-          <option value="BTP & Génie Civil">BTP & Génie Civil (15%/j)</option>
-          <option value="Immobilier Premium">Immobilier Premium (12%/j)</option>
-          <option value="Mines d'Or">Mines d'Or (22%/j)</option>
-          <option value="Dangoté Logistics">Dangoté Logistics (16%/j)</option>
-          <option value="Arbitrage Crypto">Arbitrage Crypto (25%/j)</option>
-          <option value="Tech & Startups">Tech & Startups (30%/j)</option>
-        </select>
-      </div>
-      
-      <div class="form-group">
-        <label>Nom complet</label>
-        <input type="text" id="name" placeholder="Votre nom">
-      </div>
-      
-      <div class="form-group">
-        <label>Numéro Airtel Money</label>
-        <input type="tel" id="phone" placeholder="+227 92 00 00 00">
-      </div>
-      
-      <div class="form-group">
-        <label>Montant (Min 1000 FCFA)</label>
-        <input type="number" id="amount" placeholder="Ex: 10000" min="1000">
-      </div>
-      
-      <button class="btn-submit" onclick="submitInvest()">Confirmer l'investissement</button>
+  <!-- Navigation Bas -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchView('home', this)">
+      <div class="nav-icon">🏠</div>
+      <span>Accueil</span>
+    </div>
+    <div class="nav-item" onclick="switchView('account', this)">
+      <div class="nav-icon">👤</div>
+      <span>Profil</span>
+    </div>
+    <div class="nav-item" onclick="switchView('invest', this)">
+      <div class="nav-icon">📈</div>
+      <span>Investir</span>
     </div>
   </div>
-
-  <div class="footer">
-    <p>Sahel Invest © 2026 | Agrément COSUMAF N° 2024-089</p>
-  </div>
-
-</div>
 
 <script>
-  // Navigation SPA
-  function switchView(viewId, btn) {
+  // Navigation
+  function switchView(viewId, navElement) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + viewId).classList.add('active');
-    
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    navElement.classList.add('active');
   }
 
-  // Simulateur (1000 = 5000)
+  // Mettre à jour le prénom sur l'accueil
+  function updateName(val) {
+    const display = document.getElementById('displayName');
+    if(val.trim() !== '') {
+      display.innerText = val.split(' ')[0] + ' 👋';
+    } else {
+      display.innerText = 'Investisseur 👋';
+    }
+  }
+
+  // Simulateur de gains (x5)
   function calculateGains() {
     const amount = document.getElementById('simAmount').value;
     const result = document.getElementById('simResult');
-    if (!amount || amount < 1000) {
-      result.innerText = "0 FCFA";
+    if (!amount || amount < 500) {
+      result.innerText = "0 FCFA / jour";
       return;
     }
     const gains = amount * 5;
-    result.innerText = gains.toLocaleString('fr-FR') + " FCFA";
+    result.innerText = gains.toLocaleString('fr-FR') + " FCFA / jour";
   }
 
   // Telegram & WhatsApp
@@ -246,7 +235,12 @@
       return;
     }
 
-    const message = `💸 *NOUVEL INVESTISSEUR* \n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
+    if(amount < 500) {
+      alert("Le montant minimum de dépôt est de 500 FCFA.");
+      return;
+    }
+
+    const message = `💸 *NOUVEL INVESTISSEUR (SAHEL)* \n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -254,12 +248,12 @@
       body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'Markdown' })
     }).catch(() => {});
 
-    const btn = document.querySelector('.btn-submit');
+    const btn = document.querySelector('.btn-primary');
     btn.innerText = "Traitement...";
     btn.disabled = true;
 
     setTimeout(() => {
-      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande d'investissement pour "${project}" d'un montant de ${amount} FCFA. Mon numéro est le ${phone}.`);
+      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je viens de soumettre ma demande de dépôt pour le projet "${project}" d'un montant de ${amount} FCFA.`);
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
     }, 1500);
   }
