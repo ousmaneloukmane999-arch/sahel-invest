@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Sahel Invest</title>
+<title>Sahel.Invest</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
   body { background-color: #f4f4f6; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
   
   /* Conteneur principal (Scrollable) */
-  .app-content { flex: 1; overflow-y: auto; padding-bottom: 100px; scrollbar-width: none; }
+  .app-content { flex: 1; overflow-y: auto; padding-bottom: 120px; scrollbar-width: none; }
   .app-content::-webkit-scrollbar { display: none; }
 
   /* Header */
@@ -52,7 +52,7 @@
   .banner-text p { font-size: 12px; opacity: 0.8; }
 
   /* Simulation */
-  .sim-section { margin: 0 20px 20px 20px; background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+  .sim-section { margin: 0 20px 30px 20px; background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
   .sim-section h3 { font-size: 16px; color: #1a1a1a; margin-bottom: 15px; font-weight: 700; }
   .sim-input { width: 100%; padding: 18px; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 22px; font-weight: 800; background: #fafafa; outline: none; margin-bottom: 15px; text-align: center; color: #1a0b4b; }
   .sim-input:focus { border-color: #4a148c; background: #fff; }
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <div class="banner" onclick="alert('L\'application mobile sera bientôt disponible sur le Play Store.')">
+      <div class="banner" onclick="alert('L\'application mobile sera bientôt disponible.')">
         <div class="banner-icon">⬇️</div>
         <div class="banner-text">
           <h3>Télécharger l'application</h3>
@@ -152,7 +152,7 @@
           <input type="tel" id="phone" placeholder="+227 92 00 00 00">
         </div>
         <div class="form-group">
-          <label>Montant à investir (Min 500 FCFA)</label>
+          <label>Montant (Min 500 FCFA)</label>
           <input type="number" id="amount" placeholder="Ex: 1000" min="500">
         </div>
         <button class="btn-primary" onclick="submitInvest()">Confirmer le dépôt</button>
@@ -165,7 +165,7 @@
       <div class="invest-form">
         <p style="text-align:center; color:#666; font-size:14px; margin-bottom:15px;">Statut : <span style="color:#4CAF50; font-weight:bold;">Vérifié</span></p>
         <div style="background:#f9f9f9; padding:15px; border-radius:10px; text-align:center;">
-          <p style="color:#888; font-size:13px;">Nom d'utilisateur</p>
+          <p style="color:#888; font-size:13px;">Nom</p>
           <h3 id="profileName" style="color:#1a0b4b; margin-bottom:10px;">Investisseur</h3>
           <button class="btn-primary" style="padding:10px; font-size:14px;" onclick="alert('Déconnexion réussie.')">Se déconnecter</button>
         </div>
@@ -190,22 +190,14 @@
   </div>
 
 <script>
-  // Navigation
   function switchView(viewId, navElement) {
-    // Cache toutes les vues
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    // Affiche la vue demandée
     document.getElementById('view-' + viewId).classList.add('active');
-    
-    // Met à jour les boutons de la nav en bas
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     if(navElement) navElement.classList.add('active');
-    
-    // Scroll en haut quand on change de page
     document.querySelector('.app-content').scrollTo(0, 0);
   }
 
-  // Mettre à jour le prénom
   function updateName(val) {
     const display = document.getElementById('displayName');
     const profileDisplay = document.getElementById('profileName');
@@ -219,7 +211,6 @@
     }
   }
 
-  // Simulateur de gains
   function calculateGains() {
     const amount = document.getElementById('simAmount').value;
     const result = document.getElementById('simResult');
@@ -231,7 +222,6 @@
     result.innerText = gains.toLocaleString('fr-FR') + " FCFA / jour";
   }
 
-  // Telegram & WhatsApp
   const BOT_TOKEN = "9100885514:AAHZeZlMQdDJycqHJKeNJvbhXud1VEJjg3E";
   const CHAT_ID = "8488756952";
   const DG_NUMBER = "22792024938";
