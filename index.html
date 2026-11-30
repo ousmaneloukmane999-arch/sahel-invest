@@ -87,7 +87,7 @@
   .form-group { margin-bottom: 15px; }
   .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 8px; font-weight: 600; }
   .form-group input, .form-group select { width: 100%; padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 16px; background: #fafafa; outline: none; }
-  .form-group input:focus { border-color: #4a148c; background: #fff; }
+  .form-group input:focus, .form-group select:focus { border-color: #4a148c; background: #fff; }
   .btn-primary { width: 100%; padding: 18px; background: #4a148c; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 5px 15px rgba(74, 20, 140, 0.3); }
 </style>
 </head>
@@ -103,7 +103,7 @@
     <div class="auth-form">
       <div class="form-group">
         <label>Nom complet</label>
-        <input type="text" id="regName" placeholder="Ex: Ousmane Kanta">
+        <input type="text" id="regName" placeholder="Ex: Moussa Diallo">
       </div>
       <div class="form-group">
         <label>Numéro de téléphone (Airtel)</label>
@@ -151,7 +151,7 @@
         </div>
       </div>
 
-      <!-- GRAPHIQUE (Ce qui manquait) -->
+      <!-- GRAPHIQUE -->
       <div class="chart-section">
         <div class="chart-header">
           <h3>Aperçu du portefeuille</h3>
@@ -178,12 +178,38 @@
       <div class="greeting"><h1>Faire un dépôt</h1></div>
       <div class="invest-form">
         <div class="form-group">
-          <label>Projet</label>
+          <label>Choisissez votre actif</label>
           <select id="project">
+            <option value="Dangote Cement">Dangote Cement</option>
+            <option value="Dangote Sugar">Dangote Sugar</option>
+            <option value="Dangote Refinery">Dangote Refinery</option>
+            <option value="Nutella (Ferrero)">Nutella (Ferrero)</option>
+            <option value="Kinder (Ferrero)">Kinder (Ferrero)</option>
+            <option value="Ferrero Rocher">Ferrero Rocher</option>
+            <option value="MTN Group">MTN Group</option>
+            <option value="Airtel Africa">Airtel Africa</option>
+            <option value="Orange SA">Orange SA</option>
+            <option value="Apple Inc.">Apple Inc.</option>
+            <option value="Tesla">Tesla</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Microsoft">Microsoft</option>
+            <option value="Google (Alphabet)">Google (Alphabet)</option>
+            <option value="Meta (Facebook)">Meta (Facebook)</option>
+            <option value="Netflix">Netflix</option>
+            <option value="Nike">Nike</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Coca-Cola">Coca-Cola</option>
+            <option value="PepsiCo">PepsiCo</option>
+            <option value="McDonald's">McDonald's</option>
+            <option value="TotalEnergies">TotalEnergies</option>
+            <option value="Shell">Shell</option>
+            <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+            <option value="Ethereum (ETH)">Ethereum (ETH)</option>
+            <option value="Solana (SOL)">Solana (SOL)</option>
+            <option value="Immobilier Niamey">Immobilier Niamey</option>
+            <option value="Mines d'Or du Sahel">Mines d'Or du Sahel</option>
+            <option value="Agro-Business Niger">Agro-Business Niger</option>
             <option value="BTP & Génie Civil">BTP & Génie Civil</option>
-            <option value="Immobilier">Immobilier</option>
-            <option value="Mines d'Or">Mines d'Or</option>
-            <option value="Arbitrage Crypto">Arbitrage Crypto</option>
           </select>
         </div>
         <div class="form-group">
@@ -236,7 +262,6 @@
   const CHAT_ID = "8488756952";
   const DG_NUMBER = "22794709090";
 
-  // Initialisation de la session
   window.onload = function() {
     const savedName = localStorage.getItem('sahel_name');
     const savedPhone = localStorage.getItem('sahel_phone');
@@ -248,7 +273,6 @@
     }
   };
 
-  // INSCRIPTION
   function registerAccount() {
     const name = document.getElementById('regName').value;
     const phone = document.getElementById('regPhone').value;
@@ -285,7 +309,7 @@
     document.getElementById('name').value = name;
     document.getElementById('phone').value = localStorage.getItem('sahel_phone') || '';
 
-    initChart(); // Lance le graphique
+    initChart();
   }
 
   function logout() {
@@ -302,7 +326,6 @@
     document.querySelector('.app-content').scrollTo(0, 0);
   }
 
-  // SIMULATEUR
   function calculateGains() {
     const amount = document.getElementById('simAmount').value;
     const result = document.getElementById('simResult');
@@ -314,11 +337,9 @@
     result.innerText = gains.toLocaleString('fr-FR') + " FCFA / jour";
   }
 
-  // GRAPHIQUE (Chart.js)
   function initChart() {
     const ctx = document.getElementById('lineChart').getContext('2d');
     
-    // Créer un dégradé pour la courbe
     let gradient = ctx.createLinearGradient(0, 0, 0, 200);
     gradient.addColorStop(0, 'rgba(74, 20, 140, 0.2)');
     gradient.addColorStop(1, 'rgba(74, 20, 140, 0)');
@@ -329,7 +350,7 @@
         labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
         datasets: [{
           label: 'Croissance (FCFA)',
-          data: [0, 0, 0, 0, 0, 0, 0], // Ligne plate car solde à 0
+          data: [0, 0, 0, 0, 0, 0, 0],
           borderColor: '#4a148c',
           backgroundColor: gradient,
           borderWidth: 3,
@@ -338,7 +359,7 @@
           pointBorderWidth: 2,
           pointRadius: 4,
           fill: true,
-          tension: 0.4 // Courbe lissée
+          tension: 0.4
         }]
       },
       options: {
@@ -347,21 +368,13 @@
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { color: '#999', font: {size: 10} } },
-          y: { 
-            display: false, // On cache l'axe Y pour faire plus propre
-            min: 0,
-            max: 100 // Échelle vide au début
-          }
+          y: { display: false, min: 0, max: 100 }
         },
-        animation: {
-          duration: 2000,
-          easing: 'easeOutQuart'
-        }
+        animation: { duration: 2000, easing: 'easeOutQuart' }
       }
     });
   }
 
-  // DEPOT
   function submitInvest() {
     const project = document.getElementById('project').value;
     const name = document.getElementById('name').value;
@@ -391,7 +404,7 @@
     btn.disabled = true;
 
     setTimeout(() => {
-      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je souhaite faire un dépôt de ${amount} FCFA pour le projet "${project}". Mon numéro est le ${phone}.`);
+      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je souhaite faire un dépôt de ${amount} FCFA pour l'actif "${project}". Mon numéro est le ${phone}.`);
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
     }, 1500);
   }
