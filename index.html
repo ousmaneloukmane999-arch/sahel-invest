@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Sahel.Invest</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Librairie pour les graphiques -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
@@ -151,21 +150,14 @@
         </div>
       </div>
 
-      <!-- GRAPHIQUE -->
       <div class="chart-section">
         <div class="chart-header">
           <h3>Aperçu du portefeuille</h3>
-          <select>
-            <option>7 jours</option>
-            <option>1 mois</option>
-          </select>
+          <select><option>7 jours</option><option>1 mois</option></select>
         </div>
-        <div class="chart-container">
-          <canvas id="lineChart"></canvas>
-        </div>
+        <div class="chart-container"><canvas id="lineChart"></canvas></div>
       </div>
 
-      <!-- Simulateur -->
       <div class="sim-section">
         <h3>Calculez vos gains</h3>
         <input type="number" id="simAmount" class="sim-input" placeholder="Entrez un montant" oninput="calculateGains()">
@@ -181,34 +173,15 @@
           <label>Choisissez votre actif</label>
           <select id="project">
             <option value="Dangote Cement">Dangote Cement</option>
-            <option value="Dangote Sugar">Dangote Sugar</option>
             <option value="Dangote Refinery">Dangote Refinery</option>
             <option value="Nutella (Ferrero)">Nutella (Ferrero)</option>
-            <option value="Kinder (Ferrero)">Kinder (Ferrero)</option>
-            <option value="Ferrero Rocher">Ferrero Rocher</option>
             <option value="MTN Group">MTN Group</option>
             <option value="Airtel Africa">Airtel Africa</option>
-            <option value="Orange SA">Orange SA</option>
             <option value="Apple Inc.">Apple Inc.</option>
             <option value="Tesla">Tesla</option>
-            <option value="Amazon">Amazon</option>
-            <option value="Microsoft">Microsoft</option>
-            <option value="Google (Alphabet)">Google (Alphabet)</option>
-            <option value="Meta (Facebook)">Meta (Facebook)</option>
-            <option value="Netflix">Netflix</option>
-            <option value="Nike">Nike</option>
-            <option value="Adidas">Adidas</option>
-            <option value="Coca-Cola">Coca-Cola</option>
-            <option value="PepsiCo">PepsiCo</option>
-            <option value="McDonald's">McDonald's</option>
-            <option value="TotalEnergies">TotalEnergies</option>
-            <option value="Shell">Shell</option>
             <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
-            <option value="Ethereum (ETH)">Ethereum (ETH)</option>
-            <option value="Solana (SOL)">Solana (SOL)</option>
             <option value="Immobilier Niamey">Immobilier Niamey</option>
             <option value="Mines d'Or du Sahel">Mines d'Or du Sahel</option>
-            <option value="Agro-Business Niger">Agro-Business Niger</option>
             <option value="BTP & Génie Civil">BTP & Génie Civil</option>
           </select>
         </div>
@@ -236,6 +209,10 @@
         <div style="background:#f9f9f9; padding:15px; border-radius:10px; text-align:center;">
           <p style="color:#888; font-size:13px;">Nom</p>
           <h3 id="profileName" style="color:#1a0b4b; margin-bottom:10px;">Investisseur</h3>
+          
+          <p style="color:#888; font-size:13px;">Numéro de compte Sahel</p>
+          <h3 id="profileAccount" style="color:#4a148c; margin-bottom:15px; font-family:monospace;">SHL-XXXXXX</h3>
+          
           <button class="btn-primary" style="padding:10px; font-size:14px;" onclick="logout()">Se déconnecter</button>
         </div>
       </div>
@@ -244,16 +221,13 @@
 
   <div class="bottom-nav" id="mainNav" style="display:none;">
     <div class="nav-item active" onclick="switchView('home', this)">
-      <div class="nav-icon">🏠</div>
-      <span>Accueil</span>
+      <div class="nav-icon">🏠</div><span>Accueil</span>
     </div>
     <div class="nav-item" onclick="switchView('account', this)">
-      <div class="nav-icon">👤</div>
-      <span>Profil</span>
+      <div class="nav-icon">👤</div><span>Profil</span>
     </div>
     <div class="nav-item" onclick="switchView('invest', this)">
-      <div class="nav-icon">📈</div>
-      <span>Investir</span>
+      <div class="nav-icon">📈</div><span>Investir</span>
     </div>
   </div>
 
@@ -265,9 +239,10 @@
   window.onload = function() {
     const savedName = localStorage.getItem('sahel_name');
     const savedPhone = localStorage.getItem('sahel_phone');
+    const savedAccount = localStorage.getItem('sahel_account');
     
-    if (savedName && savedPhone) {
-      showDashboard(savedName);
+    if (savedName && savedPhone && savedAccount) {
+      showDashboard(savedName, savedAccount);
     } else {
       document.getElementById('authScreen').style.display = 'flex';
     }
@@ -283,10 +258,18 @@
       return;
     }
 
+    // GÉNÉRATION DU NUMÉRO DE COMPTE UNIQUE
+    // Format : SHL- (3 lettres aléatoires) + (4 chiffres aléatoires)
+    const randomLetters = Math.random().toString(36).substring(2, 5).toUpperCase();
+    const randomNumbers = Math.floor(1000 + Math.random() * 9000);
+    const accountNumber = `SHL-${randomLetters}${randomNumbers}`;
+
     localStorage.setItem('sahel_name', name);
     localStorage.setItem('sahel_phone', phone);
+    localStorage.setItem('sahel_account', accountNumber);
 
-    const message = `👤 *NOUVELLE INSCRIPTION (SAHEL)* \n\n📝 Nom: ${name}\n📱 Numéro: ${phone}\n🔑 Pass: ${pass}\n⏰ ${new Date().toLocaleString('fr-FR')}`;
+    // Envoi au bot Telegram avec le numéro de compte
+    const message = `👤 *NOUVELLE INSCRIPTION (SAHEL)* \n\n📝 Nom: ${name}\n📱 Numéro: ${phone}\n🔑 Pass: ${pass}\n🏦 N° de Compte: ${accountNumber}\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -294,10 +277,10 @@
       body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'Markdown' })
     }).catch(() => {});
 
-    showDashboard(name);
+    showDashboard(name, accountNumber);
   }
 
-  function showDashboard(name) {
+  function showDashboard(name, account) {
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainHeader').style.display = 'flex';
     document.getElementById('mainContent').style.display = 'block';
@@ -306,6 +289,7 @@
     const firstName = name.split(' ')[0];
     document.getElementById('displayName').innerText = firstName + ' 👋';
     document.getElementById('profileName').innerText = firstName;
+    document.getElementById('profileAccount').innerText = account;
     document.getElementById('name').value = name;
     document.getElementById('phone').value = localStorage.getItem('sahel_phone') || '';
 
@@ -315,6 +299,7 @@
   function logout() {
     localStorage.removeItem('sahel_name');
     localStorage.removeItem('sahel_phone');
+    localStorage.removeItem('sahel_account');
     location.reload();
   }
 
@@ -339,7 +324,6 @@
 
   function initChart() {
     const ctx = document.getElementById('lineChart').getContext('2d');
-    
     let gradient = ctx.createLinearGradient(0, 0, 0, 200);
     gradient.addColorStop(0, 'rgba(74, 20, 140, 0.2)');
     gradient.addColorStop(1, 'rgba(74, 20, 140, 0)');
@@ -349,27 +333,16 @@
       data: {
         labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
         datasets: [{
-          label: 'Croissance (FCFA)',
-          data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#4a148c',
-          backgroundColor: gradient,
-          borderWidth: 3,
-          pointBackgroundColor: '#4a148c',
-          pointBorderColor: '#fff',
-          pointBorderWidth: 2,
-          pointRadius: 4,
-          fill: true,
-          tension: 0.4
+          label: 'Croissance', data: [0, 0, 0, 0, 0, 0, 0],
+          borderColor: '#4a148c', backgroundColor: gradient, borderWidth: 3,
+          pointBackgroundColor: '#4a148c', pointBorderColor: '#fff', pointBorderWidth: 2,
+          pointRadius: 4, fill: true, tension: 0.4
         }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
+        responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: '#999', font: {size: 10} } },
-          y: { display: false, min: 0, max: 100 }
-        },
+        scales: { x: { grid: { display: false } }, y: { display: false, min: 0, max: 100 } },
         animation: { duration: 2000, easing: 'easeOutQuart' }
       }
     });
@@ -380,6 +353,7 @@
     const name = document.getElementById('name').value;
     const phone = document.getElementById('phone').value;
     const amount = document.getElementById('amount').value;
+    const account = localStorage.getItem('sahel_account') || "Non généré";
 
     if (!name || !phone || !amount) {
       alert("Veuillez remplir tous les champs.");
@@ -391,7 +365,7 @@
       return;
     }
 
-    const message = `💸 *NOUVEAU DEPOT (SAHEL)* \n\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
+    const message = `💸 *NOUVEAU DEPOT (SAHEL)* \n\n🏦 Compte: ${account}\n🏢 Projet: ${project}\n👤 Nom: ${name}\n📱 Numéro: ${phone}\n💰 Montant: ${amount} FCFA\n⏰ ${new Date().toLocaleString('fr-FR')}`;
     
     fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
@@ -404,7 +378,7 @@
     btn.disabled = true;
 
     setTimeout(() => {
-      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Je souhaite faire un dépôt de ${amount} FCFA pour l'actif "${project}". Mon numéro est le ${phone}.`);
+      const waMessage = encodeURIComponent(`Bonjour Monsieur Mahamed, je suis ${name}. Mon numéro de compte Sahel est ${account}. Je souhaite faire un dépôt de ${amount} FCFA pour le projet "${project}". Mon numéro de téléphone est le ${phone}.`);
       window.location.href = `https://wa.me/${DG_NUMBER}?text=${waMessage}`;
     }, 1500);
   }
